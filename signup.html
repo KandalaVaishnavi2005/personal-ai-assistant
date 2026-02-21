@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Personal AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="logo-section">
+        <h1 class="logo-title">AI Assistant</h1>
+        <p class="logo-subtitle">Your personal memory & helper</p>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-title">Create Your Account</h2>
+        <p class="form-subtitle">Join and start chatting</p>
+
+        <form id="signupForm">
+          <div class="input-group">
+            <label for="signupEmail" class="input-label">Email</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="signupEmail" placeholder="vaishnavi@example.com" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="signupPassword" class="input-label">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="signupPassword" placeholder="••••••••" required minlength="6" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-signup">Sign Up</button>
+        </form>
+
+        <div class="auth-switch">
+          Already have an account? <a href="login.html" class="switch-link">Login</a>
+        </div>
+
+        <p id="signupError" class="error-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value.trim();
+      const errorEl = document.getElementById('signupError');
+
+      errorEl.textContent = '';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('userToken', data.token);
+          window.location.href = 'index.html';
+        } else {
+          errorEl.textContent = data.error || 'Signup failed';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Cannot connect to server';
+      }
+    });
+  </script>
+</body>
+</html>

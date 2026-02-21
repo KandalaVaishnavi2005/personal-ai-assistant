@@ -1,0 +1,804 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary:        #f8fafc;
+  --bg-secondary:      #ffffff;
+  --bg-tertiary:       rgba(255,255,255,0.7);
+  --text-primary:      #0f172a;
+  --text-secondary:    #475569;
+  --text-light:        #64748b;
+  --accent:            #6366f1;        /* indigo-500 */
+  --accent-soft:       #818cf8;        /* indigo-400 */
+  --accent-hover:      #4f46e5;        /* indigo-600 */
+  --border:            rgba(226,232,240,0.8);
+  --shadow-sm:         0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.08);
+  --shadow:            0 10px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --shadow-glass:      0 4px 30px rgba(0,0,0,0.1);
+  --radius:            16px;
+  --radius-lg:         24px;
+  --blur:              blur(16px);
+}
+
+.dark {
+  --bg-primary:        #0f172a;
+  --bg-secondary:      #1e293b;
+  --bg-tertiary:       rgba(30,41,59,0.7);
+  --text-primary:      #f8fafc;
+  --text-secondary:    #cbd5e1;
+  --text-light:        #94a3b8;
+  --accent:            #818cf8;
+  --accent-soft:       #a5b4fc;
+  --accent-hover:      #6366f1;
+  --border:            rgba(59,69,94,0.6);
+  --shadow:            0 10px 25px -5px rgba(0,0,0,0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ─── Layout ──────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Sidebar ─────────────────────────────────────── */
+.sidebar {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-glass);
+  z-index: 10;
+}
+
+.sidebar-header {
+  text-align: center;
+}
+
+.sidebar-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.sidebar-header p {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* Modules */
+.modules {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.module-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.module-btn:hover {
+  background: rgba(99,102,241,0.1);
+  color: var(--accent);
+}
+
+.module-btn.active {
+  background: rgba(99,102,241,0.15);
+  color: var(--accent);
+}
+
+/* Upload box */
+.upload-box {
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+.file-label {
+  display: block;
+  margin: 8px 0;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.file-label:hover {
+  border-color: var(--accent);
+}
+
+.file-label span {
+  color: var(--text-secondary);
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover {
+  background: var(--accent-hover);
+}
+
+.upload-status {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+/* Header buttons */
+.header-buttons button {
+  padding: 8px 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.header-buttons button:hover {
+  background: var(--accent-hover);
+}
+
+/* Message bubbles */
+.message {
+  max-width: 80%;
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 8px 0;
+  word-break: break-word;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+  align-self: flex-start;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.loading {
+  align-self: flex-start;
+  background: var(--bg-secondary);
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* Input area ─ modern floating style */
+.input-area {
+  padding: 16px 24px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  backdrop-filter: var(--blur);
+}
+
+#userInput {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 1.05rem;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  resize: none;
+  transition: all 0.2s;
+}
+
+#userInput:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+#sendBtn {
+  padding: 0 28px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#sendBtn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.04);
+}
+
+/* Auth modal ─ glass style */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.auth-content {
+  background: var(--bg-tertiary);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.auth-content h2 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.auth-content input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.3);
+  backdrop-filter: blur(6px);
+  font-size: 1rem;
+  margin: 12px 0;
+}
+
+.auth-content button {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.auth-content button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.auth-switch {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+
+/* Theme toggle button */
+.theme-toggle button {
+  width: 100%;
+  padding: 12px;
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.3);
+  border-radius: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dark .theme-toggle button {
+  background: rgba(129,140,248,0.15);
+  border-color: rgba(129,140,248,0.4);
+}
+
+/* Better dark mode contrast */
+.dark .message.user {
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+}
+
+.dark .message.ai {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.dark #userInput {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.dark #userInput:focus {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129,140,248,0.25);
+}
+
+.dark .chat-header {
+  background: #0f172a;
+  border-bottom-color: #334155;
+}
+
+/* Sidebar improvements */
+.dark .sidebar {
+  background: #0f172a;
+  border-right-color: #334155;
+}
+
+.dark .module-btn:hover {
+  background: rgba(129,140,248,0.12);
+}
+
+/* Extra polish */
+body {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, #e2e8f0 100%);
+}
+
+.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.message.user {
+  box-shadow: 0 4px 15px rgba(99,102,241,0.25);
+}
+
+.message.ai {
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.dark .message.user {
+  box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+}
+
+/* Input glow on focus */
+#userInput:focus {
+  background: rgba(255,255,255,0.6);
+}
+
+.dark #userInput:focus {
+  background: #1e293b;
+}
+
+/* Fix input area to bottom of screen */
+.chat-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  padding-bottom: 100px; /* space for input bar */
+}
+
+.input-area {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Make sure input grows properly */
+#userInput {
+  flex: 1;
+  min-height: 52px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* Dark mode adjustment */
+.dark .input-area {
+  background: #0f172a;
+  border-top-color: #334155;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.4);
+}
+
+/* Force input-area to bottom of chat container */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+.chat-history {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 20px;
+  padding-bottom: 100px; /* prevents messages from hiding under input */
+}
+
+.input-area {
+  flex-shrink: 0; /* don't shrink */
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Make textarea expand properly */
+#userInput {
+  flex: 1;
+  min-height: 52px;
+  max-height: 160px;
+  overflow-y: auto;
+  resize: none;
+}
+
+/* Dark mode fix */
+.dark .input-area {
+  background: #0f172a;
+  border-top-color: #334155;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.4);
+}
+/* Fix input area to bottom of chat panel (no layout change) */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* full height of viewport */
+}
+
+.chat-history {
+  flex: 1; /* grow to fill space */
+  overflow-y: auto; /* scroll messages */
+  padding-bottom: 80px; /* space so last message isn't hidden under input */
+}
+
+.input-area {
+  flex-shrink: 0; /* don't shrink when keyboard opens */
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+/* Dark mode adjustment (optional but nice) */
+.dark .input-area {
+  background: #0f172a;
+  border-top-color: #334155;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
+}
+/* Fix input area to bottom of chat (no design change) */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 90px;
+}
+
+.input-area {
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  padding: 16px 24px;
+}
+.header-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;   /* pushes everything to the right */
+  gap: 12px;                   /* space between buttons */
+}
+.header-buttons button i {
+  margin-right: 6px;   /* space between + icon and text */
+  font-size: 0.95rem;
+}
+/* ─── Login / Signup Page UI ──────────────────────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6366f1 0%, #a5b4fc 100%);
+}
+
+.auth-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px;
+}
+
+.logo-section {
+  background: #6366f1;
+  color: white;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.logo-title {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.logo-subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.form-section {
+  padding: 40px 30px;
+}
+
+.form-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-subtitle {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #1e293b;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+input[type="email"], input[type="password"] {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+input[type="email"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+.btn-login, .btn-signup {
+  width: 100%;
+  padding: 14px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-login:hover, .btn-signup:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.switch-link {
+  color: #6366f1;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.switch-link:hover {
+  text-decoration: underline;
+}
+
+.error-msg {
+  color: #ef4444;
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+/* Logout button - modern & consistent look */
+.logout-box {
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(239,68,68,0.1);      /* light red background */
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: 12px;
+  color: #ef4444;                        /* red text/icon */
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(239,68,68,0.2);
+  border-color: rgba(239,68,68,0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239,68,68,0.15);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+.btn-text {
+  flex: 1;
+  text-align: left;
+}
+
+/* Dark mode adjustment */
+.dark .logout-btn {
+  background: rgba(239,68,68,0.15);
+  border-color: rgba(239,68,68,0.4);
+  color: #f87171;
+}
+
+.dark .logout-btn:hover {
+  background: rgba(239,68,68,0.25);
+  box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+}
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 25px 35px;
+}
+
+#moduleTitle {
+  position: relative;
+  top: 12px;
+  left: 18px;
+
+  /* NEW STYLING */
+  font-weight: 700; /* Bold */
+ font-size: 28px; 
+
+  background: linear-gradient(90deg, #7b2ff7, #9f44d3, #c471f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+/* + New Chat & + New Thread */
+.header-buttons button {
+  padding: 14px 28px;     /* Much bigger */
+  font-size: 16px;        /* Larger text */
+  font-weight: 600;
+  border-radius: 14px;    /* Smooth modern look */
+}
+
+/* Send Button */
+#sendBtn {
+  padding: 14px 32px;     /* Wider */
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+/* Dark theme chat area background - Perfectly blended */
+.dark .chat-container {
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,     /* matches outer dark */
+    #13233f 35%, 
+    #1a2f52 65%, 
+    #28167a 100%    /* subtle indigo blend */
+  );
+}

@@ -1,0 +1,79 @@
+{
+  "users": {
+    "1": {
+      "profile": {},
+      "memories": [],
+      "chats": {
+        "personal": [
+          {
+            "role": "user",
+            "content": "my name is vaishnavi",
+            "timestamp": 1771610975731
+          },
+          {
+            "role": "assistant",
+            "content": "Nice to meet you, Vaishnavi. What can I help you with today?",
+            "timestamp": 1771610975731
+          }
+        ]
+      }
+    }
+  },
+  "items": [],
+  "chats": {
+    "others": [
+      {
+        "user": "hi",
+        "ai": "Hello. How can I assist you today?",
+        "time": "2026-02-20T17:33:48.048Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello! How can I assist you today?",
+        "time": "2026-02-20T17:33:54.365Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. It's nice to meet you. Is there something I can help you with or would you like to chat?",
+        "time": "2026-02-20T17:36:20.377Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello! It's nice to meet you. Is there anything I can help you with or would you like to chat?",
+        "time": "2026-02-20T17:36:25.354Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. How can I assist you today?",
+        "time": "2026-02-20T17:40:17.795Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. How can I help you today?",
+        "time": "2026-02-20T17:42:19.530Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. Is there something I can help you with or would you like to talk?",
+        "time": "2026-02-20T17:46:36.743Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. How can I assist you today?",
+        "time": "2026-02-20T17:48:51.883Z"
+      }
+    ],
+    "health": [
+      {
+        "user": "hi",
+        "ai": "Hello. How can I assist you today? Do you have any health-related questions or concerns you'd like to discuss?",
+        "time": "2026-02-20T17:38:45.990Z"
+      },
+      {
+        "user": "hi",
+        "ai": "Hello. How can I assist you with your health-related questions or concerns today?",
+        "time": "2026-02-20T17:42:10.879Z"
+      }
+    ]
+  }
+}

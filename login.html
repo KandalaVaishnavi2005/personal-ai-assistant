@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Personal AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="logo-section">
+        <h1 class="logo-title">AI Assistant</h1>
+        <p class="logo-subtitle">Your personal memory & helper</p>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-title">Welcome Back</h2>
+        <p class="form-subtitle">Login to continue</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label for="loginEmail" class="input-label">Email</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="loginEmail" placeholder="vaishnavi@example.com" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword" class="input-label">Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="loginPassword" placeholder="••••••••" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account? <a href="signup.html" class="switch-link">Sign up</a>
+        </div>
+
+        <p id="loginError" class="error-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const errorEl = document.getElementById('loginError');
+
+      errorEl.textContent = '';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('userToken', data.token);
+          window.location.href = 'index.html';
+        } else {
+          errorEl.textContent = data.error || 'Invalid credentials';
+        }
+      } catch (err) {
+        errorEl.textContent = 'Cannot connect to server';
+      }
+    });
+  </script>
+</body>
+</html>
